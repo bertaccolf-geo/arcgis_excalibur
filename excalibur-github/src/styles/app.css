@@ -1,0 +1,568 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font-family: var(--calcite-font-family);
+  background: var(--calcite-color-background);
+  color: var(--calcite-color-text-1);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  z-index: 1000;
+  padding: 8px 12px;
+  background: var(--calcite-color-brand);
+  color: var(--calcite-color-text-inverse);
+  border-radius: 4px;
+}
+.skip-link:focus {
+  left: 8px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--calcite-color-brand);
+  outline-offset: 2px;
+}
+
+/* ---------- Tela inicial ---------- */
+.login-screen {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(154, 191, 26, 0.18), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(0, 114, 187, 0.22), transparent 45%),
+    #19271c;
+  color: #f2f2f2;
+}
+.login-card {
+  max-width: 520px;
+  width: 100%;
+  background: rgba(31, 48, 35, 0.92);
+  border: 1px solid #456049;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+.login-card h1 {
+  font-size: 1.6rem;
+  margin: 4px 0 12px;
+  line-height: 1.25;
+}
+.eyebrow {
+  color: #b5d84a;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+  margin: 16px 0 0;
+}
+.lead {
+  color: #d0dad2;
+  line-height: 1.5;
+}
+.login-actions {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 12px;
+}
+.note {
+  color: #a9b8ac;
+  font-size: 0.875rem;
+  margin: 8px 0 0;
+}
+.note.small {
+  font-size: 0.75rem;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  height: var(--app-header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px 0 16px;
+  background: var(--calcite-color-foreground-1);
+  border-bottom: 3px solid var(--imagem-limao);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.app-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-title .subtitle {
+  font-weight: 400;
+  color: var(--calcite-color-text-2);
+}
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.user-name {
+  font-size: 0.85rem;
+  color: var(--calcite-color-text-2);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-footer {
+  padding: 4px 16px;
+  font-size: 0.75rem;
+  color: var(--calcite-color-text-3);
+  background: var(--calcite-color-foreground-1);
+  border-top: 1px solid var(--calcite-color-border-3);
+  text-align: center;
+}
+
+/* ---------- Área de trabalho ---------- */
+.workspace {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+}
+.maps {
+  position: relative;
+  isolation: isolate; /* mantém os selos abaixo do painel em modo overlay (mobile) */
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+.maps arcgis-map {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+.maps.side-by-side arcgis-map + arcgis-map {
+  border-left: 3px solid var(--imagem-limao);
+}
+.video-pane {
+  flex: 0 0 48%;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  background: var(--calcite-color-foreground-1);
+  border-right: 3px solid var(--imagem-azul);
+}
+.video-pane arcgis-video-player {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Vídeo terrestre 360° (GPX) */
+.geovideo {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.geovideo-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--calcite-color-border-3);
+}
+.geovideo-stage {
+  position: relative;
+  flex: 1;
+  min-height: 180px;
+  background: #000;
+  overflow: hidden;
+}
+.geomedia-stage-slot {
+  flex: 1;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+}
+.geomedia-stage-slot > .geovideo-stage {
+  flex: 1;
+}
+.geovideo-stage .geovideo-source,
+.pano-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.pano-canvas {
+  cursor: grab;
+  touch-action: none;
+}
+.pano-canvas:active {
+  cursor: grabbing;
+}
+/* mantém o <video> decodificando (fonte da textura) sem aparecer */
+.geovideo-stage .geovideo-source.pano-hidden {
+  opacity: 0;
+  pointer-events: none;
+  width: 2px;
+  height: 2px;
+}
+.geovideo-stage.annotating .pano-canvas {
+  cursor: crosshair;
+}
+.geovideo-stage.annotating {
+  outline: 3px solid #f2a600;
+  outline-offset: -3px;
+}
+.pano-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pano-pin {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--pin);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45);
+}
+.pano-pin.draft {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 3px;
+}
+.pano-pin-label {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #f2f2f2;
+  background: rgba(25, 39, 28, 0.85);
+  border-left: 3px solid var(--pin);
+}
+.pano-hint {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: #19271c;
+  background: #f2a600;
+  pointer-events: none;
+  max-width: 90%;
+  text-align: center;
+}
+.geovideo-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--calcite-color-border-3);
+}
+.geovideo-slider {
+  flex: 1 1 160px;
+}
+.geovideo-clock {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  color: var(--calcite-color-text-2);
+}
+.geovideo-speed {
+  width: 80px;
+}
+.geovideo-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 6px 12px 10px;
+  font-size: 0.75rem;
+  color: var(--calcite-color-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.map-badges {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 5;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.map-badge {
+  background: rgba(25, 39, 28, 0.88);
+  color: #f2f2f2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  border: 1px solid #9abf1a;
+  white-space: nowrap;
+}
+.map-badge.b {
+  border-color: #4aa3df;
+}
+
+/* ---------- Conteúdo dos painéis ---------- */
+.panel-body {
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+}
+.stack {
+  display: grid;
+  gap: 8px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.muted {
+  color: var(--calcite-color-text-3);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.meta-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  font-size: 0.82rem;
+  margin: 6px 0;
+}
+.meta-list dt {
+  color: var(--calcite-color-text-3);
+}
+.meta-list dd {
+  margin: 0;
+  color: var(--calcite-color-text-1);
+}
+.image-card {
+  border: 1px solid var(--calcite-color-border-2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--calcite-color-foreground-2);
+}
+.image-card h3 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+.image-card.filtered-out {
+  opacity: 0.45;
+}
+.queue-empty {
+  font-size: 0.85rem;
+  color: var(--calcite-color-text-3);
+}
+
+.counter-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.counter-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+  border: 2px solid var(--chart-surface);
+  box-shadow: 0 0 0 1px var(--calcite-color-border-1);
+}
+.counter-list .count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.traceability {
+  font-size: 0.8rem;
+  border-left: 3px solid var(--app-accent);
+  padding: 6px 10px;
+  background: var(--calcite-color-foreground-2);
+  overflow-wrap: anywhere;
+}
+.meta-list dd {
+  overflow-wrap: anywhere;
+}
+
+.scenario-card {
+  margin-bottom: 12px;
+}
+.scenario-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.scenario-card p {
+  margin: 6px 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--calcite-color-text-2);
+}
+.scenario-card strong {
+  color: var(--calcite-color-text-1);
+}
+
+/* Indicadores */
+.stat-tile {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--chart-surface);
+  border: 1px solid var(--calcite-color-border-2);
+}
+.stat-tile .value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.stat-tile .label {
+  font-size: 0.8rem;
+  color: var(--calcite-color-text-3);
+}
+.chart-box {
+  position: relative;
+  height: 220px;
+  background: var(--chart-surface);
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid var(--calcite-color-border-2);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--calcite-color-border-3);
+}
+.data-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fallback de vídeo */
+.video-schema {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0;
+}
+.video-schema figure {
+  margin: 0;
+  border: 1px solid var(--calcite-color-border-2);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--calcite-color-foreground-2);
+}
+.video-schema figcaption {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  color: var(--calcite-color-text-2);
+}
+.video-schema svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Onboarding */
+.onboarding-step {
+  padding: 8px 4px 0;
+  line-height: 1.5;
+}
+.onboarding-step ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+/* Desenho de área de interesse */
+.drawing-aoi arcgis-map#map-main {
+  cursor: crosshair;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 860px) {
+  .app-title .subtitle,
+  .user-name {
+    display: none;
+  }
+  .workspace {
+    flex-direction: column;
+  }
+  .video-pane {
+    flex: 0 0 45%;
+    min-width: 0;
+    border-right: 0;
+    border-bottom: 3px solid var(--imagem-azul);
+  }
+  .maps.side-by-side {
+    flex-direction: column;
+  }
+  .maps.side-by-side arcgis-map + arcgis-map {
+    border-left: 0;
+    border-top: 3px solid var(--imagem-limao);
+  }
+}
+
+@media (max-width: 520px) {
+  #mode-chip {
+    display: none;
+  }
+  .map-badge {
+    font-size: 0.7rem;
+    white-space: normal;
+    max-width: 80vw;
+  }
+  .video-schema {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

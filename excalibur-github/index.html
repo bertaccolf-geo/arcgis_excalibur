@@ -1,0 +1,100 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Demo ilustrativa das potencialidades do ArcGIS Excalibur aplicadas à Segurança Pública." />
+    <meta name="theme-color" content="#19271C" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Excalibur Explorer – Segurança Pública</title>
+  </head>
+  <body class="calcite-mode-dark">
+    <a class="skip-link" href="#map-main">Pular para o mapa</a>
+
+    <!-- Tela inicial -->
+    <main id="login" class="login-screen" aria-labelledby="login-title">
+      <div class="login-card">
+        <img src="/favicon.svg" alt="" width="56" height="56" />
+        <p class="eyebrow">CAPE / SESP-PR · Demo ilustrativa</p>
+        <h1 id="login-title">Excalibur Explorer – Segurança Pública</h1>
+        <p class="lead">
+          Conheça, de forma visual, o fluxo de exploração de imagens e vídeos do ArcGIS Excalibur:
+          <strong>Pesquisar → Explorar → Registrar → Compartilhar</strong>.
+        </p>
+        <div class="login-actions">
+          <calcite-button id="btn-login" icon-start="sign-in" scale="l" width="full">Entrar com ArcGIS</calcite-button>
+          <calcite-button id="btn-demo" appearance="outline" icon-start="map" scale="l" width="full">Explorar em modo demonstração</calcite-button>
+        </div>
+        <p id="login-note" class="note" role="status"></p>
+        <p class="note small">
+          A demo não substitui o ArcGIS Excalibur. Usa apenas dados públicos de exemplo e dados fictícios.
+        </p>
+      </div>
+    </main>
+
+    <calcite-shell id="shell" hidden>
+      <header slot="header" class="app-header">
+        <div class="brand">
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <h1 class="app-title">Excalibur Explorer <span class="subtitle">– Segurança Pública</span></h1>
+        </div>
+        <div class="header-end">
+          <calcite-chip id="mode-chip" scale="s" label="Modo da aplicação"></calcite-chip>
+          <span id="user-name" class="user-name" hidden></span>
+          <calcite-action id="btn-theme" icon="brightness" text="Alternar tema claro/escuro" scale="m"></calcite-action>
+          <calcite-action id="btn-help" icon="question" text="Ajuda: como funciona o fluxo do Excalibur" scale="m"></calcite-action>
+          <calcite-button id="btn-logout" appearance="outline" kind="neutral" scale="s" icon-start="sign-out" hidden>Sair</calcite-button>
+        </div>
+      </header>
+
+      <calcite-shell-panel slot="panel-start" id="side-panel" width="m" display-mode="dock">
+        <calcite-action-bar slot="action-bar" id="nav" label="Módulos da demo">
+          <calcite-action-group>
+            <calcite-action data-module="pesquisar" icon="search" text="1. Pesquisar"></calcite-action>
+            <calcite-action data-module="explorar" icon="layers" text="2. Explorar"></calcite-action>
+            <calcite-action data-module="registrar" icon="pencil" text="3. Registrar"></calcite-action>
+            <calcite-action data-module="video" icon="video" text="4. Vídeo geoespacial"></calcite-action>
+          </calcite-action-group>
+          <calcite-action-group>
+            <calcite-action data-module="cenarios" icon="lightbulb" text="5. Cenários"></calcite-action>
+            <calcite-action data-module="compartilhar" icon="share" text="6. Compartilhar"></calcite-action>
+          </calcite-action-group>
+        </calcite-action-bar>
+
+        <calcite-panel data-panel="pesquisar" heading="1. Pesquisar" description="Encontre imagens e monte o projeto" hidden></calcite-panel>
+        <calcite-panel data-panel="explorar" heading="2. Explorar" description="Compare datas e ajuste a visualização" hidden></calcite-panel>
+        <calcite-panel data-panel="registrar" heading="3. Registrar" description="Meça e registre observações rastreáveis" hidden></calcite-panel>
+        <calcite-panel data-panel="video" heading="4. Vídeo geoespacial" description="Vídeo sincronizado ao mapa" hidden></calcite-panel>
+        <calcite-panel data-panel="cenarios" heading="5. Cenários de Segurança Pública" description="Seis aplicações ilustrativas" hidden></calcite-panel>
+        <calcite-panel data-panel="compartilhar" heading="6. Compartilhar" description="Indicadores, exportação e Excalibur" hidden></calcite-panel>
+      </calcite-shell-panel>
+
+      <div class="workspace" id="workspace">
+        <section id="video-pane" class="video-pane" aria-label="Painel de vídeo" hidden></section>
+        <div class="maps" id="maps">
+          <arcgis-map id="map-main" aria-label="Mapa principal">
+            <arcgis-zoom slot="top-left"></arcgis-zoom>
+            <arcgis-home slot="top-left"></arcgis-home>
+            <arcgis-expand slot="top-right" expand-icon="legend" expand-tooltip="Legenda" mode="floating" group="top-right">
+              <arcgis-legend></arcgis-legend>
+            </arcgis-expand>
+            <arcgis-expand slot="top-right" expand-icon="layers" expand-tooltip="Camadas" mode="floating" group="top-right">
+              <arcgis-layer-list></arcgis-layer-list>
+            </arcgis-expand>
+            <arcgis-scale-bar slot="bottom-left" unit="metric"></arcgis-scale-bar>
+          </arcgis-map>
+          <arcgis-map id="map-compare" aria-label="Mapa de comparação (Imagem B)" hidden>
+            <arcgis-zoom slot="top-left"></arcgis-zoom>
+          </arcgis-map>
+          <div id="map-badges" class="map-badges" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <footer slot="footer" class="app-footer">Demo ilustrativa – IMAGEM | Esri Official Distributor</footer>
+    </calcite-shell>
+
+    <calcite-dialog id="onboarding" heading="Como funciona o ArcGIS Excalibur" modal width="m" label="Apresentação do fluxo do Excalibur"></calcite-dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
